@@ -114,6 +114,11 @@ figcaption a { color: var(--red); display: inline-flex; align-items: center; gap
 .compare-panel { padding: 2rem; background: var(--paper); min-height: 180px; opacity: .55; transition: .25s; }
 .compare-panel.selected { opacity: 1; outline: 2px solid var(--red); outline-offset: -2px; }
 .compare-panel svg { color: var(--red); margin-bottom: 1rem; }
+.compare-panel__tag { display: block; color: var(--red); font: .56rem "IBM Plex Mono", monospace; letter-spacing: .08em; margin-bottom: .8rem; }
+.compare-quote { color: var(--red) !important; font: 1.35rem/1.1 Georgia, serif !important; max-width: 420px !important; margin-bottom: 1rem; }
+.compare-panel .archive-figure { margin: 1rem 0 1.2rem; }
+.compare-panel .archive-figure img { aspect-ratio: 16/9; max-height: 320px; object-fit: contain; background: rgba(17,17,17,.06); filter: saturate(.78) contrast(1.03); }
+.compare-panel .archive-figure figcaption { border-bottom: 0; padding-bottom: .25rem; }
 .compare-panel strong { display: block; font: 1.35rem Georgia, serif; margin-bottom: .7rem; }
 .compare-panel p { font-size: .8rem; line-height: 1.5; color: #625e57; max-width: 360px; }
 .theory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 4rem; }
