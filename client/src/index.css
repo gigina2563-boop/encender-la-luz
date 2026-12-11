@@ -71,6 +71,9 @@ figcaption a { color: var(--red); display: inline-flex; align-items: center; gap
 .evidence-card__label { font-size: .56rem; opacity: .68; }
 .evidence-card strong { font: 1.35rem/1.2 Georgia, serif; max-width: 280px; }
 .evidence-card p { font-size: .78rem; line-height: 1.5; margin: 0; max-width: 270px; }
+.evidence-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: -4rem 0 7rem; align-items: start; }
+.evidence-gallery .archive-figure img { aspect-ratio: 4/3; object-fit: cover; }
+.evidence-gallery .archive-figure:nth-child(4) img, .evidence-gallery .archive-figure:nth-child(7) img { object-fit: contain; background: rgba(17,17,17,.05); }
 .split-evidence, .power-section, .court-layout, .breaking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; margin: 4rem 0 7rem; }
 .eyebrow { font-size: .61rem; color: var(--red); display: block; margin-bottom: 1rem; }
 .split-evidence h3, .power-section h3, .compare-heading h3, .immunity-card strong { font: 2.5rem/1 Georgia, serif; letter-spacing: -.045em; }
@@ -164,12 +167,12 @@ figcaption a { color: var(--red); display: inline-flex; align-items: center; gap
   .hero__stamp { right: 8vw; top: 45%; transform: rotate(7deg) scale(.8); }
   .reading-rail { padding: 0 5vw; }
   .chapter { padding: 20vw 5vw 18vw; }
-  .chapter__grid, .theory-grid, .data-band, .compare-panels, .split-evidence, .power-section, .court-layout, .breaking-grid, .sources-section, .dark-visual { grid-template-columns: 1fr; }
+  .chapter__grid, .evidence-gallery, .theory-grid, .data-band, .compare-panels, .split-evidence, .power-section, .court-layout, .breaking-grid, .sources-section, .dark-visual { grid-template-columns: 1fr; }
   .chapter__grid { gap: 1px; }
   .chapter h2 { font-size: clamp(3.2rem, 15vw, 5.2rem); }
   .archive-figure--hero { margin-left: 0; }
   .split-evidence, .power-section, .court-layout, .breaking-grid, .dark-visual { gap: 3rem; margin-bottom: 4rem; }
-  .power-gallery { grid-template-columns: 1fr; gap: 3rem; margin-bottom: 4rem; }
+  .power-gallery, .evidence-gallery { grid-template-columns: 1fr; gap: 3rem; margin-bottom: 4rem; }
   .video-reserved { align-items: flex-start; flex-wrap: wrap; }
   .reserved-tag { margin-left: 0; width: 100%; }
   .video-feature__header { display: block; }
