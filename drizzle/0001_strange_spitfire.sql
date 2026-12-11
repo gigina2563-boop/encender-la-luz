@@ -1,0 +1,162 @@
+CREATE TABLE `caseStudies` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`sampleKey` varchar(64),
+	`region` enum('us','jp','ae','all') NOT NULL DEFAULT 'us',
+	`slug` varchar(140) NOT NULL,
+	`clientName` varchar(160) NOT NULL,
+	`industry` varchar(120) NOT NULL,
+	`title` varchar(180) NOT NULL,
+	`problem` text NOT NULL,
+	`execution` text NOT NULL,
+	`primaryMetricCount` varchar(120) NOT NULL,
+	`secondaryMetricPct` varchar(120) NOT NULL,
+	`outcomeSummary` text NOT NULL,
+	`imageUrl` varchar(512) NOT NULL,
+	`imageProvenance` enum('ai_generated','original','reference') NOT NULL DEFAULT 'ai_generated',
+	`imageSourceNote` varchar(240) NOT NULL DEFAULT '',
+	`publishedAt` varchar(32) NOT NULL,
+	`isSample` boolean NOT NULL DEFAULT false,
+	`customized` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `caseStudies_id` PRIMARY KEY(`id`),
+	CONSTRAINT `caseStudies_slug_unique` UNIQUE(`slug`)
+);
+--> statement-breakpoint
+CREATE TABLE `companyNews` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`sampleKey` varchar(64),
+	`region` enum('us','jp','ae','all') NOT NULL DEFAULT 'us',
+	`slug` varchar(140) NOT NULL,
+	`category` varchar(64) NOT NULL,
+	`title` varchar(180) NOT NULL,
+	`summary` text NOT NULL,
+	`body` text NOT NULL,
+	`publishedAt` varchar(32) NOT NULL,
+	`isSample` boolean NOT NULL DEFAULT false,
+	`customized` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `companyNews_id` PRIMARY KEY(`id`),
+	CONSTRAINT `companyNews_slug_unique` UNIQUE(`slug`)
+);
+--> statement-breakpoint
+CREATE TABLE `contactInquiries` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`senderName` varchar(140) NOT NULL,
+	`senderEmail` varchar(320) NOT NULL,
+	`companyName` varchar(160) NOT NULL DEFAULT '',
+	`topic` varchar(80) NOT NULL,
+	`location` varchar(160) NOT NULL DEFAULT '',
+	`message` text NOT NULL,
+	`status` enum('new','replied','archived') NOT NULL DEFAULT 'new',
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `contactInquiries_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `employeeInterviews` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`sampleKey` varchar(64),
+	`region` enum('us','jp','ae','all') NOT NULL DEFAULT 'us',
+	`slug` varchar(120) NOT NULL,
+	`employeeName` varchar(120) NOT NULL,
+	`roleTitle` varchar(140) NOT NULL,
+	`department` varchar(100) NOT NULL,
+	`tenure` varchar(64) NOT NULL,
+	`quote` text NOT NULL,
+	`dayScheduleJson` text NOT NULL,
+	`storyBody` text NOT NULL,
+	`portraitUrl` varchar(512) NOT NULL,
+	`imageProvenance` enum('ai_generated','original','reference') NOT NULL DEFAULT 'ai_generated',
+	`imageSourceNote` varchar(240) NOT NULL DEFAULT '',
+	`isSample` boolean NOT NULL DEFAULT false,
+	`customized` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `employeeInterviews_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `jobApplications` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`region` enum('us','jp','ae','all') NOT NULL DEFAULT 'us',
+	`jobId` int NOT NULL,
+	`jobSlug` varchar(140) NOT NULL,
+	`jobTitle` varchar(160) NOT NULL,
+	`applicantName` varchar(140) NOT NULL,
+	`applicantEmail` varchar(320) NOT NULL,
+	`location` varchar(160) NOT NULL DEFAULT '',
+	`portfolioUrl` varchar(512) NOT NULL DEFAULT '',
+	`coverNote` text NOT NULL,
+	`attachmentsJson` text NOT NULL,
+	`status` enum('new','screening','interview','offer','archived') NOT NULL DEFAULT 'new',
+	`isSample` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `jobApplications_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `jobPostings` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`sampleKey` varchar(64),
+	`region` enum('us','jp','ae','all') NOT NULL DEFAULT 'us',
+	`slug` varchar(140) NOT NULL,
+	`title` varchar(160) NOT NULL,
+	`department` varchar(100) NOT NULL,
+	`location` varchar(140) NOT NULL,
+	`employmentType` varchar(64) NOT NULL,
+	`workMode` varchar(64) NOT NULL DEFAULT 'Hybrid',
+	`compensationRange` varchar(120) NOT NULL,
+	`hiringTrack` varchar(80) NOT NULL DEFAULT 'Mid-Career',
+	`summary` text NOT NULL,
+	`responsibilitiesJson` text NOT NULL,
+	`requirementsJson` text NOT NULL,
+	`status` enum('open','paused','closed') NOT NULL DEFAULT 'open',
+	`publishedAt` varchar(32) NOT NULL,
+	`isSample` boolean NOT NULL DEFAULT false,
+	`customized` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `jobPostings_id` PRIMARY KEY(`id`),
+	CONSTRAINT `jobPostings_slug_unique` UNIQUE(`slug`)
+);
+--> statement-breakpoint
+CREATE TABLE `services` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`sampleKey` varchar(64),
+	`region` enum('us','jp','ae','all') NOT NULL DEFAULT 'us',
+	`sortOrder` int NOT NULL DEFAULT 1,
+	`slug` varchar(120) NOT NULL,
+	`title` varchar(160) NOT NULL,
+	`summary` text NOT NULL,
+	`deliverablesJson` text NOT NULL,
+	`turnaround` varchar(80) NOT NULL,
+	`relatedCaseSlug` varchar(120) NOT NULL DEFAULT '',
+	`isSample` boolean NOT NULL DEFAULT false,
+	`customized` boolean NOT NULL DEFAULT false,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `services_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `workspaceSettings` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`mode` enum('demo','production') NOT NULL DEFAULT 'demo',
+	`activeRegion` enum('us','jp','ae') NOT NULL DEFAULT 'us',
+	`companyName` varchar(160) NOT NULL,
+	`companyTagline` varchar(240) NOT NULL,
+	`headquarters` varchar(180) NOT NULL,
+	`headquartersLat` varchar(32) NOT NULL DEFAULT '30.2672',
+	`headquartersLng` varchar(32) NOT NULL DEFAULT '-97.7431',
+	`contactEmail` varchar(320) NOT NULL,
+	`responseSlaHours` int NOT NULL DEFAULT 24,
+	`foundedYear` int NOT NULL DEFAULT 2019,
+	`teamSize` int NOT NULL DEFAULT 84,
+	`notificationWebhookUrl` varchar(512) NOT NULL DEFAULT '',
+	`notificationEmailRecipient` varchar(320) NOT NULL DEFAULT '',
+	`autoDigestEnabled` boolean NOT NULL DEFAULT true,
+	`autoDigestSchedule` varchar(64) NOT NULL DEFAULT 'Daily at 09:00 UTC',
+	`mcpApiKey` varchar(128) NOT NULL,
+	`onboardingStep` int NOT NULL DEFAULT 0,
+	`onboardingCompleted` boolean NOT NULL DEFAULT false,
+	`seedVersion` int NOT NULL DEFAULT 1,
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `workspaceSettings_id` PRIMARY KEY(`id`)
+);
