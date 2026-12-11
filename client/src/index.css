@@ -106,6 +106,7 @@ figcaption a { color: var(--red); display: inline-flex; align-items: center; gap
 .power-gallery { display: grid; grid-template-columns: .85fr 1.15fr; gap: 2rem; margin: -2rem 0 7rem; align-items: start; }
 .power-gallery .archive-figure img { aspect-ratio: 4/3; object-fit: contain; background: rgba(17,17,17,.05); }
 .power-gallery .archive-figure:last-child img { aspect-ratio: 4/3; }
+.power-gallery .archive-figure--triptych img { aspect-ratio: 1200/420; object-fit: contain; }
 .fiction-compare, .immunity-compare { border-top: 1px solid var(--ink); padding-top: 1.2rem; margin: 2rem 0 5rem; }
 .compare-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: end; margin-bottom: 2rem; }
 .compare-heading h3 { margin: 0; max-width: 560px; }
