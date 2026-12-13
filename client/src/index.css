@@ -351,3 +351,37 @@ figcaption { font-size: .78rem; line-height: 1.45; }
 @media (max-width: 800px) {
   .watergate-reading-grid .evidence-card { min-height: 0; }
 }
+
+
+
+/* Páginas narrativas Watergate: bloques editoriales completos, no tarjetas aisladas */
+.watergate-narratives { display: grid; gap: 6rem; margin: 2rem 0 6rem; }
+.narrative-page { display: grid; grid-template-columns: .75fr 1.25fr; gap: 5vw; padding: 3rem 0; border-top: 2px solid var(--red); }
+.narrative-page--red { background: var(--red); color: #fff; margin-left: -7vw; margin-right: -7vw; padding-left: 7vw; padding-right: 7vw; }
+.narrative-page--red .eyebrow, .narrative-page--red figcaption, .narrative-page--red .caption-label { color: rgba(255,255,255,.82); }
+.narrative-page__copy { align-self: start; }
+.narrative-page__copy h3 { max-width: 520px; margin: 0 0 1.25rem; font: clamp(2.4rem, 4.6vw, 5rem)/.95 Georgia, serif; letter-spacing: -.055em; }
+.narrative-page__copy p { max-width: 520px; font-size: 1rem; line-height: 1.65; }
+.narrative-page__media { display: grid; gap: 1.2rem; align-content: start; }
+.narrative-page__lead img { aspect-ratio: 16/9; object-fit: contain; background: rgba(17,17,17,.06); }
+.narrative-page__secondary, .narrative-page__portrait-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.narrative-page__portrait-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.narrative-page__secondary img, .narrative-page__portrait-pair img { aspect-ratio: 4/3; object-fit: contain; background: rgba(17,17,17,.06); }
+.narrative-page__secondary figcaption, .narrative-page__portrait-pair figcaption { display: block; min-height: 88px; font-size: .7rem; line-height: 1.45; }
+.narrative-page__wide img { aspect-ratio: 16/9; object-fit: contain; background: rgba(17,17,17,.06); }
+.documentary-embed { width: 100%; max-width: 980px; aspect-ratio: 16 / 9; margin: 0 auto 7rem; background: #111; border-top: 2px solid var(--red); }
+.documentary-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 1000px) {
+  .narrative-page { grid-template-columns: 1fr; gap: 2rem; }
+  .narrative-page__copy p, .narrative-page__copy h3 { max-width: 720px; }
+}
+@media (max-width: 800px) {
+  .narrative-page { padding: 2rem 0; }
+  .narrative-page--red { margin-left: -5vw; margin-right: -5vw; padding-left: 5vw; padding-right: 5vw; }
+  .narrative-page__secondary { grid-template-columns: 1fr 1fr; }
+  .narrative-page__secondary figcaption, .narrative-page__portrait-pair figcaption { min-height: 0; }
+  .documentary-embed { margin-bottom: 4rem; }
+}
+@media (max-width: 520px) {
+  .narrative-page__secondary, .narrative-page__portrait-pair { grid-template-columns: 1fr; }
+}
