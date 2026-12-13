@@ -255,6 +255,7 @@ figcaption { font-size: .78rem; line-height: 1.45; }
 .dossier-card strong { color: var(--red); font: .78rem "IBM Plex Mono", monospace; letter-spacing: .04em; }
 .dossier-card p { margin-top: 1.4rem; font-size: 1rem; }
 .dossier-card small { margin-top: auto; padding-top: 1rem; color: #6a655e; font: .72rem/1.45 "IBM Plex Mono", monospace; }
+.dossier-card:last-child { grid-column: 1 / -1; }
 .coyuntura-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--ink); }
 .coyuntura-card { min-width: 0; padding: 2rem; background: #f5f3ee; }
 .coyuntura-card .process-stamp { transform: none; margin-bottom: 1.4rem; }

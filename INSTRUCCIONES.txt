@@ -1,0 +1,33 @@
+COPIA COMPLETA DEL PROYECTO — ENCENDER LA LUZ
+Commit fuente: d5f17b0
+
+El ZIP contiene el código, recursos, configuración y workflow de despliegue rastreados por Git en el commit indicado. No incluye .git, node_modules ni archivos de build. Está preparado para extraerse sobre un clon limpio del repositorio, conservando así sus metadatos Git.
+
+PASOS (Bash / Linux / macOS / Git Bash)
+
+1. Descarga este ZIP en tu carpeta Descargas.
+2. Clona el repositorio en una carpeta nueva (no uses tu copia local actual, que ya tiene cambios propios):
+   git clone --branch main https://github.com/gigina2563-boop/encender-la-luz.git encender-la-luz-publicar
+   cd encender-la-luz-publicar
+3. Extrae la copia completa en la raíz del clon:
+   unzip -o "$HOME/Downloads/encender-la-luz-copia-completa.zip" -d .
+   Si el ZIP se descargó en otra carpeta, reemplaza esa ruta.
+4. Revisa los cambios y valida el proyecto:
+   git status --short
+   pnpm install --frozen-lockfile
+   pnpm run check
+   pnpm run build:static
+   git diff --check
+5. Si todo está bien, publica:
+   git add -A
+   git commit -m "Fix documentary archive layout and imagery"
+   git push origin main
+6. Comprueba GitHub Pages:
+   gh run list --workflow deploy-pages.yml --limit 3
+
+Si el push da 403, la autenticación de GitHub no tiene permiso de escritura para este repositorio. Inicia sesión con una cuenta con permiso de escritura y repite el push:
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth setup-git
+No compartas tokens ni contraseñas por chat.
+
+Este ZIP no contiene el directorio .git y por sí solo no publica en GitHub: se extrae sobre el clon limpio creado en el paso 2 y luego se hace commit/push.
