@@ -194,9 +194,9 @@ figcaption a { color: var(--red); display: inline-flex; align-items: center; gap
   .hero h1 { font-size: clamp(3.2rem, 14vw, 5.2rem); }
   .hero__meta, .hero__foot { font-size: .5rem; }
   .hero__meta span:last-child { display: none; }
-  .hero__archive { top: 43%; right: 5vw; width: 44vw; opacity: .72; }
+  .hero__archive { top: 62%; right: 5vw; width: 44vw; opacity: .72; }
   .hero__archive figcaption { font-size: .45rem; }
-  .hero__stamp { right: 8vw; top: 45%; transform: rotate(7deg) scale(.8); }
+  .hero__stamp { right: 8vw; top: 60%; transform: rotate(7deg) scale(.8); }
   .hero__chapters { gap: .45rem .8rem; font-size: .5rem; max-width: 100%; }
   .hero__edition { gap: .45rem .8rem; font-size: .48rem; }
   .hero__edition span + span:before { margin-right: .8rem; }
