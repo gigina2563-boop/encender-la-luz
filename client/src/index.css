@@ -385,3 +385,36 @@ figcaption { font-size: .78rem; line-height: 1.45; }
 @media (max-width: 520px) {
   .narrative-page__secondary, .narrative-page__portrait-pair { grid-template-columns: 1fr; }
 }
+
+
+/* Segunda hoja: contexto corporativo y galería judicial */
+.watergate-context { margin: 5rem 0 7rem; padding: 3rem 0 0; border-top: 2px solid var(--red); }
+.watergate-context__copy { max-width: 980px; }
+.watergate-context h3, .condemned-context h3 { margin: 0 0 1.5rem; font: clamp(2.6rem, 5vw, 5.5rem)/.94 Georgia, serif; letter-spacing: -.06em; }
+.watergate-context__copy p, .condemned-context p { max-width: 940px; font-size: 1rem; line-height: 1.68; }
+.watergate-context__signature { margin-top: 2rem; color: #66615a; font: .72rem/1.5 "IBM Plex Mono", monospace !important; }
+.corporate-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 3rem 0; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.corporate-strip figure { margin: 0; min-width: 0; background: rgba(17,17,17,.05); }
+.corporate-strip img { display: block; width: 100%; height: 145px; object-fit: contain; padding: .7rem; filter: grayscale(.25) contrast(1.05); background: #f8f7f3; }
+.corporate-strip figcaption { display: block; padding: .55rem .65rem; border: 0; font: .67rem/1.35 "IBM Plex Mono", monospace; color: #625e58; }
+.watergate-context__jordan { max-width: 620px; margin: 3rem 0 0 auto; }
+.watergate-context__jordan img { aspect-ratio: 4/3; object-fit: contain; background: rgba(17,17,17,.05); }
+.condemned-quartet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.condemned-quartet .power-evidence__figure { margin: 0; min-width: 0; }
+.condemned-quartet img { display: block; width: 100%; height: 300px; object-fit: contain; background: rgba(17,17,17,.06); }
+.condemned-quartet figcaption { display: block; min-height: 72px; font-size: .7rem; line-height: 1.45; }
+.condemned-context { max-width: 980px; margin: -3rem 0 7rem auto; padding: 2rem 0 0; border-top: 1px solid var(--line); }
+.narrative-page__team { border-left: 2px solid var(--red); padding-left: 1rem; font: .76rem/1.65 "IBM Plex Mono", monospace !important; }
+@media (max-width: 1000px) {
+  .condemned-quartet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .condemned-context { margin-top: -1rem; }
+}
+@media (max-width: 800px) {
+  .corporate-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .corporate-strip img { height: 120px; }
+  .watergate-context__jordan { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .condemned-quartet, .corporate-strip { grid-template-columns: 1fr; }
+  .condemned-quartet img { height: auto; max-height: 420px; }
+}
