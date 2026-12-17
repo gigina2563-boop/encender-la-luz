@@ -85,6 +85,15 @@ figcaption a { color: var(--red); display: inline-flex; align-items: center; gap
 .evidence-gallery .archive-figure img { aspect-ratio: 4/3; object-fit: contain; background: rgba(17,17,17,.05); }
 .evidence-gallery .evidence-photo--wide { grid-column: span 2; }
 .evidence-gallery .evidence-photo--wide img { aspect-ratio: 16/9; }
+.martha-feature { grid-column: 1 / -1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; padding: 2.4rem 0 0; border-top: 2px solid var(--red); }
+.martha-feature__intro h3 { margin: 0 0 1rem; font: clamp(2rem, 4vw, 4rem)/.95 Georgia, serif; letter-spacing: -.055em; }
+.martha-feature__intro p { max-width: 590px; font-size: .94rem; line-height: 1.6; }
+.martha-feature__intro p strong { color: var(--red); }
+.martha-feature__intro p em { font-style: italic; }
+.martha-feature__sources { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; margin-top: 1.5rem; font: .64rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+.martha-feature__sources a { display: inline-flex; align-items: center; gap: .25rem; color: var(--red); }
+.martha-feature__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.martha-feature__gallery .archive-figure img { aspect-ratio: 4/3; object-fit: cover; background: rgba(17,17,17,.05); }
 .split-evidence, .power-section, .court-layout, .breaking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; margin: 4rem 0 7rem; }
 .eyebrow { font-size: .61rem; color: var(--red); display: block; margin-bottom: 1rem; }
 .split-evidence h3, .power-section h3, .compare-heading h3, .immunity-card strong { font: 2.5rem/1 Georgia, serif; letter-spacing: -.045em; }
@@ -208,6 +217,8 @@ figcaption a { color: var(--red); display: inline-flex; align-items: center; gap
   .archive-figure--hero { margin-left: 0; }
   .split-evidence, .power-section, .court-layout, .breaking-grid, .dark-visual { gap: 3rem; margin-bottom: 4rem; }
   .power-gallery, .evidence-gallery { grid-template-columns: 1fr; gap: 3rem; margin-bottom: 4rem; }
+  .martha-feature { grid-template-columns: 1fr; gap: 2rem; }
+  .martha-feature__gallery { grid-template-columns: 1fr; gap: 2rem; }
   .power-evidence__pair { grid-template-columns: 1fr; }
   .evidence-gallery .evidence-photo--wide { grid-column: auto; }
   .video-reserved { align-items: flex-start; flex-wrap: wrap; }
@@ -250,12 +261,12 @@ figcaption { font-size: .78rem; line-height: 1.45; }
 .academic-quote { max-width: 920px; margin: 5rem auto 0; padding: 2rem 0 2rem 2rem; border-left: 3px solid var(--red); font: clamp(1.8rem, 3.4vw, 3.4rem)/1.08 Georgia, serif; letter-spacing: -.04em; }
 .dossier-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ink); }
 .dossier-card { background: #f5f3ee; min-height: 360px; padding: 1.35rem; display: flex; flex-direction: column; }
+.dossier-card:last-child { grid-column: 1 / -1; }
 .dossier-card > span { color: var(--red); font: .72rem "IBM Plex Mono", monospace; letter-spacing: .08em; }
 .dossier-card h3 { margin: 2.4rem 0 .7rem; font: 2.4rem/1 Georgia, serif; letter-spacing: -.05em; }
 .dossier-card strong { color: var(--red); font: .78rem "IBM Plex Mono", monospace; letter-spacing: .04em; }
 .dossier-card p { margin-top: 1.4rem; font-size: 1rem; }
 .dossier-card small { margin-top: auto; padding-top: 1rem; color: #6a655e; font: .72rem/1.45 "IBM Plex Mono", monospace; }
-.dossier-card:last-child { grid-column: 1 / -1; }
 .coyuntura-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--ink); }
 .coyuntura-card { min-width: 0; padding: 2rem; background: #f5f3ee; }
 .coyuntura-card .process-stamp { transform: none; margin-bottom: 1.4rem; }
