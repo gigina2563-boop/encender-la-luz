@@ -56,8 +56,170 @@ const chapters: Chapter[] = [
   { id: "coyuntura", year: "2025—2026", title: "Del papel al streaming", subtitle: "Filtraciones internas y disputa de encuadres", tone: "breaking" },
   { id: "ia", year: "2025—2026", title: "Inteligencia Artificial", subtitle: "Verificación y responsabilidad", tone: "dark" },
   { id: "teorias", year: "MARCO", title: "Marco teórico y lectura académica", subtitle: "Categorías para leer el archivo", tone: "theory" },
-  { id: "sources-section", year: "APA", title: "Fuentes y referencias", subtitle: "Siete enlaces navegables y nota de método", tone: "sources" },
+  { id: "sources-section", year: "APA", title: "Fuentes y referencias", subtitle: "Ocho enlaces navegables y nota de método", tone: "sources" },
 ];
+
+const scopedEditorialStyles = `
+  .wg-editorial {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .wg-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: center;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.16);
+  }
+  .wg-row:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+  .wg-row--reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .wg-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .wg-copy p {
+    margin: 0;
+    line-height: 1.65;
+  }
+  .wg-media {
+    min-width: 0;
+    margin: 0;
+  }
+  .wg-media .archive-figure {
+    margin: 0;
+  }
+  .wg-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .wg-signature {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.16);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+  .tc-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 1.75rem;
+  }
+  .tc-block {
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.2);
+  }
+  .tc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .tc-head h4 {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .tc-gap-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    padding: 0.65rem 0.95rem;
+    border: 1.5px solid #8f1325;
+    background: rgba(143, 19, 37, 0.05);
+    line-height: 1.15;
+    flex-shrink: 0;
+  }
+  .tc-gap-badge__code {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #8f1325;
+  }
+  .tc-gap-badge strong {
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .tc-gap-badge__sub {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+  .tc-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .tc-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    min-width: 0;
+  }
+  .tc-copy p {
+    margin: 0;
+    line-height: 1.65;
+  }
+  .tc-media {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .tc-media .archive-figure {
+    margin: 0;
+  }
+  .tc-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .tc-media__cartoon img {
+    max-height: 440px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  @media (max-width: 820px) {
+    .wg-row,
+    .wg-row--reverse,
+    .tc-body {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .wg-row--reverse .wg-copy {
+      order: 1;
+    }
+    .wg-row--reverse .wg-media {
+      order: 2;
+    }
+    .tc-head {
+      align-items: flex-start;
+    }
+  }
+`;
 
 function TheoryCard({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -101,6 +263,7 @@ function App() {
 
   return (
     <div className="documentary-shell">
+      <style>{scopedEditorialStyles}</style>
       <header className="doc-header">
         <a href="#top" className="wordmark" onClick={() => setMenu(false)}><span className="wordmark__mark">◉</span> ENCENDER LA LUZ</a>
         <div className="header-status"><span className="status-dot" /> DOCUMENTAL INTERACTIVO <span className="header-divider" /> {activeChapter.year}</div>
@@ -131,23 +294,139 @@ function App() {
         <section id="watergate" className="chapter chapter--archive">
           <div className="chapter__intro"><div className="chapter-index">01 <span>/ WATERGATE</span></div><p className="chapter-year">17 JUN 1972 — 09 AGO 1974 — 1977</p><h2>¿Qué fue Watergate?</h2></div>
 
-          <div className="watergate-context"><div className="watergate-context__copy"><span className="eyebrow">CONTEXTO DEL EXPEDIENTE</span><p>Watergate fue mucho más que el allanamiento del 17 de junio de 1972 en la sede del Partido Demócrata en Washington. Fue una operación de espionaje político y sabotaje financiada por el Comité para la Reelección del Presidente (CREEP) y, sobre todo, un encubrimiento sistemático desde la Casa Blanca para obstruir la justicia. Pero el allanamiento fue la consecuencia, no el origen: Watergate es el resultado de una forma de gobernar que se venía construyendo desde 1969.</p><p><strong>Lo que pasó antes del allanamiento.</strong> Desde que asumió, Richard Nixon trató a la prensa y a los opositores como enemigos. Entre 1969 y 1971, el gobierno pinchó ilegalmente los teléfonos de 13 funcionarios y 4 periodistas para detectar filtraciones. En junio de 1971, The New York Times y luego The Washington Post publicaron los Papeles del Pentágono, filtrados por Daniel Ellsberg, y la Corte Suprema falló a favor de los diarios. La respuesta de la Casa Blanca fue crear un equipo secreto, "los Plomeros", con E. Howard Hunt y G. Gordon Liddy, que en septiembre de 1971 entró ilegalmente al consultorio del psiquiatra de Ellsberg para buscar material con el que desacreditarlo. En agosto de 1971 circuló además una "lista de enemigos". Para 1972, el CREEP, dirigido por el ex fiscal general John Mitchell, sumó espionaje, "trucos sucios" contra los demócratas y una recaudación millonaria. Cuando los cinco hombres fueron detenidos en el edificio Watergate (entre ellos James McCord, jefe de seguridad del CREEP), ya existía dentro del poder una estructura dispuesta a violar la ley, y nadie había pagado por ello.</p><p><strong>El dinero.</strong> Detrás del operativo salió a la luz una vasta red de financiamiento electoral ilegal sostenida por grandes corporaciones que buscaban favores regulatorios o temían represalias del Ejecutivo: veinte empresas se declararon culpables de realizar aportes ilícitos, abarcando sectores clave como petroleras (Gulf Oil, Ashland Oil, Phillips Petroleum, CONOCO), aerolíneas y transporte (American Airlines, Braniff Airways, American Shipbuilding), gigantes industriales y de telecomunicaciones (3M, Goodyear, Lockheed, ITT) y cooperativas del sector lácteo y alimentario (Associated Milk Producers y Carnation), muchas veces triangulando dinero en efectivo mediante cuentas en el exterior. En el caso de los productores lácteos, se investigó si sus aportes estaban vinculados a decisiones del gobierno sobre el precio de sostén de la leche.</p><p><strong>El encubrimiento y la reelección.</strong> Tras las detenciones, la Casa Blanca minimizó el hecho como un "robo de tercera categoría", pagó dinero para comprar el silencio de los detenidos y usó a la CIA y al FBI para frenar la investigación. Con el caso ya publicado por el Post, Nixon fue reelegido en noviembre de 1972 con alrededor del 60,7 % de los votos y ganó en 49 estados. Esto explica por qué el escándalo estalló con tanta fuerza después: un presidente en el máximo de su poder, convencido de ser invulnerable, sostuvo una mentira durante dos años.</p><p><strong>Cómo se destapó.</strong> La persistencia del periodismo de investigación (los reporteros Bob Woodward y Carl Bernstein, con el editor Ben Bradlee y el respaldo de la dueña del diario, Katharine Graham, pese a las presiones) instaló las preguntas en la agenda pública. Pero el periodismo no actuó solo: el juez John Sirica presionó a los acusados hasta que McCord escribió una carta admitiendo que hubo presiones para callar, y las audiencias televisadas del Senado en 1973 volvieron el caso un hecho compartido por todo el país. En julio de 1973 se supo que Nixon grababa sus conversaciones. Tras la "Masacre del sábado por la noche" de octubre de 1973, la sociedad y el Congreso reaccionaron con fuerza, y el FBI, el Congreso y la Corte Suprema exigieron las grabaciones presidenciales en un fallo unánime (8 a 0, el 24 de julio de 1974).</p><p><strong>La prueba definitiva.</strong> El resultado fue la llamada "pistola humeante" (smoking gun): la grabación del 23 de junio de 1972, apenas seis días después del allanamiento, donde se escucha a Richard Nixon y a su jefe de gabinete, H. R. Haldeman, acordando pedirle a la CIA que frenara la investigación del FBI. Esa cinta probó de manera irrefutable el delito de obstrucción a la justicia, destruyó la coartada presidencial y precipitó la renuncia de Nixon el 9 de agosto de 1974, demostrando que ningún presidente está por encima de la ley.</p><p><strong>Las consecuencias.</strong> Se acusó a unas 69 personas y unas 48 fueron condenadas, entre ellas el propio John Mitchell, Haldeman, Ehrlichman y Colson. La cifra varía según el criterio de conteo. El 8 de septiembre de 1974, el presidente Gerald Ford indultó a Nixon, que nunca fue juzgado. El escándalo produjo reformas sobre financiamiento de campañas, registros presidenciales y fiscales independientes, y dejó una caída profunda de la confianza en el gobierno.</p><p className="watergate-context__signature">Trabajo realizado por Iris del Carmen Rodríguez Ventura · Alumna de la Licenciatura en Ciencia Política · Taller de Prácticas de Periodismo Político · Universidad Nacional de La Rioja.</p></div></div>
-          <div className="evidence-gallery"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/watergate-condenados.webp")} fallback={assetUrl("archive/watergate-condenados.jpg")} alt="Portada de periódico con los condenados de Watergate: Mitchell, Haldeman y Ehrlichman" width={590} height={465} sizes="(max-width: 800px) 90vw, 24vw" /><ArchiveCaption>Los condenados: Mitchell, Haldeman y Ehrlichman, en la portada del archivo.</ArchiveCaption></figure><figure className="archive-figure evidence-photo--wide"><ArchiveImage webp={assetUrl("archive/watergate-plomeros.webp")} fallback={assetUrl("archive/watergate-plomeros.jpg")} alt="Los plomeros de Watergate reunidos frente a un edificio" width={976} height={549} sizes="(max-width: 800px) 90vw, 48vw" /><ArchiveCaption>Los “plomeros”: la operación clandestina que rodeó la trama.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/allanamiento-water-drive.webp")} fallback={assetUrl("archive/allanamiento-water-drive.jpg")} alt="Puerta y cerradura documentadas durante el allanamiento de Watergate" width={890} height={696} sizes="(max-width: 800px) 90vw, 24vw" /><ArchiveCaption>Interior de la sede del Comité Nacional Demócrata tras el allanamiento del 17 de junio de 1972.</ArchiveCaption></figure></div>
+          <div className="wg-editorial">
+            <div className="wg-row">
+              <div className="wg-copy">
+                <span className="eyebrow">CONTEXTO DEL EXPEDIENTE</span>
+                <p>Watergate fue mucho más que el allanamiento del 17 de junio de 1972 en la sede del Partido Demócrata en Washington. Fue una operación de espionaje político y sabotaje financiada por el Comité para la Reelección del Presidente (CREEP) y, sobre todo, un encubrimiento sistemático desde la Casa Blanca para obstruir la justicia. Pero el allanamiento fue la consecuencia, no el origen: Watergate es el resultado de una forma de gobernar que se venía construyendo desde 1969.</p>
+                <p><strong>Lo que pasó antes del allanamiento.</strong> Desde que asumió, Richard Nixon trató a la prensa y a los opositores como enemigos. Entre 1969 y 1971, el gobierno pinchó ilegalmente los teléfonos de 13 funcionarios y 4 periodistas para detectar filtraciones. En junio de 1971, The New York Times y luego The Washington Post publicaron los Papeles del Pentágono, filtrados por Daniel Ellsberg, y la Corte Suprema falló a favor de los diarios. La respuesta de la Casa Blanca fue crear un equipo secreto, "los Plomeros", con E. Howard Hunt y G. Gordon Liddy, que en septiembre de 1971 entró ilegalmente al consultorio del psiquiatra de Ellsberg para buscar material con el que desacreditarlo. En agosto de 1971 circuló además una "lista de enemigos". Para 1972, el CREEP, dirigido por el ex fiscal general John Mitchell, sumó espionaje, "trucos sucios" contra los demócratas y una recaudación millonaria. Cuando los cinco hombres fueron detenidos en el edificio Watergate (entre ellos James McCord, jefe de seguridad del CREEP), ya existía dentro del poder una estructura dispuesta a violar la ley, y nadie había pagado por ello.</p>
+              </div>
+              <div className="wg-media">
+                <figure className="archive-figure">
+                  <ArchiveImage webp={assetUrl("archive/watergate-plomeros.webp")} fallback={assetUrl("archive/watergate-plomeros.jpg")} alt="Los plomeros de Watergate reunidos frente a un edificio" width={976} height={549} sizes="(max-width: 800px) 90vw, 44vw" />
+                  <ArchiveCaption>Los “plomeros”: la operación clandestina que rodeó la trama.</ArchiveCaption>
+                </figure>
+              </div>
+            </div>
+
+            <div className="wg-row wg-row--reverse">
+              <div className="wg-media">
+                <figure className="archive-figure">
+                  <ArchiveImage webp={assetUrl("archive/allanamiento-water-drive.webp")} fallback={assetUrl("archive/allanamiento-water-drive.jpg")} alt="Puerta y cerradura documentadas durante el allanamiento de Watergate" width={890} height={696} sizes="(max-width: 800px) 90vw, 44vw" />
+                  <ArchiveCaption>Interior de la sede del Comité Nacional Demócrata tras el allanamiento del 17 de junio de 1972.</ArchiveCaption>
+                </figure>
+              </div>
+              <div className="wg-copy">
+                <p><strong>El dinero.</strong> Detrás del operativo salió a la luz una vasta red de financiamiento electoral ilegal sostenida por grandes corporaciones que buscaban favores regulatorios o temían represalias del Ejecutivo: veinte empresas se declararon culpables de realizar aportes ilícitos, abarcando sectores clave como petroleras (Gulf Oil, Ashland Oil, Phillips Petroleum, CONOCO), aerolíneas y transporte (American Airlines, Braniff Airways, American Shipbuilding), gigantes industriales y de telecomunicaciones (3M, Goodyear, Lockheed, ITT) y cooperativas del sector lácteo y alimentario (Associated Milk Producers y Carnation), muchas veces triangulando dinero en efectivo mediante cuentas en el exterior. En el caso de los productores lácteos, se investigó si sus aportes estaban vinculados a decisiones del gobierno sobre el precio de sostén de la leche.</p>
+                <p><strong>El encubrimiento y la reelección.</strong> Tras las detenciones, la Casa Blanca minimizó el hecho como un "robo de tercera categoría", pagó dinero para comprar el silencio de los detenidos y usó a la CIA y al FBI para frenar la investigación. Con el caso ya publicado por el Post, Nixon fue reelegido en noviembre de 1972 con alrededor del 60,7 % de los votos y ganó en 49 estados. Esto explica por qué el escándalo estalló con tanta fuerza después: un presidente en el máximo de su poder, convencido de ser invulnerable, sostuvo una mentira durante dos años.</p>
+              </div>
+            </div>
+
+            <div className="wg-row">
+              <div className="wg-copy">
+                <p><strong>Cómo se destapó.</strong> La persistencia del periodismo de investigación (los reporteros Bob Woodward y Carl Bernstein, con el editor Ben Bradlee y el respaldo de la dueña del diario, Katharine Graham, pese a las presiones) instaló las preguntas en la agenda pública. Pero el periodismo no actuó solo: el juez John Sirica presionó a los acusados hasta que McCord escribió una carta admitiendo que hubo presiones para callar, y las audiencias televisadas del Senado en 1973 volvieron el caso un hecho compartido por todo el país. En julio de 1973 se supo que Nixon grababa sus conversaciones. Tras la "Masacre del sábado por la noche" de octubre de 1973, la sociedad y el Congreso reaccionaron con fuerza, y el FBI, el Congreso y la Corte Suprema exigieron las grabaciones presidenciales en un fallo unánime (8 a 0, el 24 de julio de 1974).</p>
+                <p><strong>La prueba definitiva.</strong> El resultado fue la llamada "pistola humeante" (smoking gun): la grabación del 23 de junio de 1972, apenas seis días después del allanamiento, donde se escucha a Richard Nixon y a su jefe de gabinete, H. R. Haldeman, acordando pedirle a la CIA que frenara la investigación del FBI. Esa cinta probó de manera irrefutable el delito de obstrucción a la justicia, destruyó la coartada presidencial y precipitó la renuncia de Nixon el 9 de agosto de 1974, demostrando que ningún presidente está por encima de la ley.</p>
+                <p><strong>Las consecuencias.</strong> Se acusó a unas 69 personas y unas 48 fueron condenadas, entre ellas el propio John Mitchell, Haldeman, Ehrlichman y Colson. La cifra varía según el criterio de conteo. El 8 de septiembre de 1974, el presidente Gerald Ford indultó a Nixon, que nunca fue juzgado. El escándalo produjo reformas sobre financiamiento de campañas, registros presidenciales y fiscales independientes, y dejó una caída profunda de la confianza en el gobierno.</p>
+              </div>
+              <div className="wg-media">
+                <figure className="archive-figure">
+                  <ArchiveImage webp={assetUrl("archive/watergate-condenados.webp")} fallback={assetUrl("archive/watergate-condenados.jpg")} alt="Portada de periódico con los condenados de Watergate: Mitchell, Haldeman y Ehrlichman" width={590} height={465} sizes="(max-width: 800px) 90vw, 44vw" />
+                  <ArchiveCaption>Los condenados: Mitchell, Haldeman y Ehrlichman, en la portada del archivo.</ArchiveCaption>
+                </figure>
+              </div>
+            </div>
+
+            <p className="wg-signature">Trabajo realizado por Iris del Carmen Rodríguez Ventura · Alumna de la Licenciatura en Ciencia Política · Taller de Prácticas de Periodismo Político · Universidad Nacional de La Rioja.</p>
+          </div>
+
           <aside className="willis-feature" aria-labelledby="willis-title"><div className="willis-feature__copy"><span className="eyebrow">MENCIÓN ESPECIAL · ARCHIVO DE SEGURIDAD</span><h3 id="willis-title">El registro de Frank Wills</h3><p>Antes de que el escándalo tuviera un nombre público, Frank Wills detectó cinta en una cerradura, avisó a la policía y dejó constancia de la ronda que llevó al hallazgo de cinco hombres dentro de la sede del Comité Nacional Demócrata. Su trabajo no fue una nota al pie: fue el primer gesto de verificación de aquella noche.</p><p className="willis-feature__note">Frank Wills, guardia de seguridad de Watergate. El expediente reúne su retrato, el reporte policial, el registro manuscrito y las imágenes del allanamiento.</p></div><div className="willis-feature__images"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/frank-wills-drive.webp")} fallback={assetUrl("archive/frank-wills-drive.jpeg")} alt="Frank Wills, guardia de seguridad del complejo Watergate" width={599} height={512} sizes="(max-width: 800px) 90vw, 28vw" /><figcaption><span className="caption-label">FRANK WILLS</span><span>El guardia que detectó la cinta en la puerta y llamó a la policía.</span></figcaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/reporte-policial-drive.webp")} fallback={assetUrl("archive/reporte-policial-drive.jpeg")} alt="Reporte policial del allanamiento en la sede del Comité Nacional Demócrata" width={663} height={831} sizes="(max-width: 800px) 90vw, 28vw" /><figcaption><span className="caption-label">REPORTE POLICIAL</span><span>El informe consigna el aviso de Wills y el hallazgo de los arrestados.</span></figcaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/allanamiento-drive.webp")} fallback={assetUrl("archive/allanamiento-drive.jpeg")} alt="Equipos de vigilancia y herramientas incautados durante el allanamiento de Watergate" width={590} height={583} sizes="(max-width: 800px) 90vw, 28vw" /><figcaption><span className="caption-label">ALLANAMIENTO</span><span>Cámaras, micrófonos, herramientas y otros elementos recuperados durante la operación.</span></figcaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/willis-registro-watergate.webp")} fallback={assetUrl("archive/willis-registro-watergate.webp")} alt="Página manuscrita del registro de seguridad de Watergate con una anotación atribuida a Willis" width={685} height={866} sizes="(max-width: 800px) 90vw, 28vw" /><figcaption><span className="caption-label">REGISTRO DE SEGURIDAD</span><span>Bitácora manuscrita · página 49 · anotación “OFF WILLIS”.</span></figcaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/willis-registro-seguridad.webp")} fallback={assetUrl("archive/willis-registro-seguridad.webp")} alt="Página manuscrita del registro de seguridad de Watergate con rondas y controles del edificio" width={685} height={859} sizes="(max-width: 800px) 90vw, 28vw" /><figcaption><span className="caption-label">REGISTRO DE SEGURIDAD</span><span>Bitácora manuscrita · página 50 · rondas y controles del edificio.</span></figcaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/decomiso-drive.webp")} fallback={assetUrl("archive/decomiso-drive.jpg")} alt="Mesa con dinero, guantes, herramientas y materiales decomisados en Watergate" width={1600} height={1573} sizes="(max-width: 800px) 90vw, 28vw" /><figcaption><span className="caption-label">ELEMENTOS INCAUTADOS</span><span>Dinero, guantes, herramientas y materiales asociados al allanamiento.</span></figcaption></figure></div></aside>
           <div className="martha-feature"><div className="martha-feature__intro"><span className="eyebrow">DESPUÉS DEL ALLANAMIENTO · JUNIO DE 1972</span><h3>¿Quién fue Martha Mitchell?</h3><p>Martha Mitchell fue la esposa de John Mitchell, fiscal general de Richard Nixon y luego director del Comité para la Reelección del Presidente (CREEP). Conocida como “la Boca del Sur”, hablaba con periodistas y no ocultaba sus opiniones sobre la política de la Casa Blanca.</p><p>Después del allanamiento del 17 de junio de 1972, reconoció que James McCord —uno de los detenidos— estaba ligado al entorno de su marido y comenzó a advertir que el operativo no era un robo aislado. Sus llamados y denuncias fueron desacreditados por el poder y por parte de la prensa, precisamente cuando intentaba hacer visible la conexión entre la campaña y los intrusos.</p><p><strong>El efecto Martha Mitchell.</strong> Su experiencia dio origen al término psicológico conocido como el <strong>efecto Martha Mitchell</strong>, utilizado para describir los casos en los que un profesional de la salud o el entorno diagnostica erróneamente como delirios o paranoia las afirmaciones de una persona que, en realidad, resultan ser ciertas.</p><p>En su caso, las advertencias sobre el encubrimiento de Watergate fueron desestimadas durante años. El concepto funciona como una advertencia periodística y clínica: antes de desacreditar a quien denuncia una trama improbable, hay que verificar los hechos, las fuentes y el contexto.</p><p><strong>Representaciones.</strong> Su historia fue retratada en la serie <em>Gaslit</em> (interpretada por Julia Roberts) y en el documental de Netflix <em>El efecto Martha Mitchell</em>.</p><div className="martha-feature__sources"><a href="https://en.wikipedia.org/wiki/Martha_Mitchell" target="_blank" rel="noreferrer">Wikipedia · Martha Mitchell <ArrowUpRight size={12} /></a><a href="https://wemoral.com/whistleblower/martha-mitchell-watergate-whistleblower" target="_blank" rel="noreferrer">WeMoral · Martha Mitchell como whistleblower <ArrowUpRight size={12} /></a></div></div><div className="martha-feature__gallery"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/martha-mitchell.webp")} fallback={assetUrl("archive/martha-mitchell.jpg")} alt="Martha Mitchell en una fotografía de archivo" width={393} height={508} sizes="(max-width: 800px) 30vw, 90vw" /><ArchiveCaption>Martha Mitchell, una de las primeras voces en denunciar el espionaje contra los demócratas.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/martha-mitchell-new.webp")} fallback={assetUrl("archive/martha-mitchell-new.jpeg")} alt="Martha Mitchell sentada durante una entrevista" width={739} height={415} sizes="(max-width: 800px) 30vw, 90vw" /><ArchiveCaption>Una imagen aportada desde Google Drive: Martha Mitchell frente a la prensa y al archivo público.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/martha-mitchell-family.webp")} fallback={assetUrl("archive/martha-mitchell-family.jpg")} alt="Martha Mitchell junto a John Mitchell y su familia" width={2560} height={1440} sizes="(max-width: 800px) 30vw, 90vw" /><ArchiveCaption>Martha Mitchell junto a John Mitchell y su familia: la dimensión privada de una figura pública.</ArchiveCaption></figure></div></div>
           <div className="watergate-narratives"><article className="narrative-page"><div className="narrative-page__copy"><span className="eyebrow">01 · LOS CINCO INTRUSOS</span><h3>Una operación dentro del Comité Nacional Demócrata</h3><p>Bernard Barker, Virgilio González, Eugenio Martínez, Frank Sturgis y James McCord fueron detenidos el 17 de junio de 1972 cuando intentaban reparar equipos de vigilancia. La escena documentada por la policía y el material incautado permiten leer el episodio como una operación organizada, no como un robo aislado.</p><p>McCord era además responsable de seguridad del Comité para la Reelección del Presidente. El expediente conecta a los cinco hombres con una cadena política que la primera versión oficial intentó reducir a un delito menor.</p></div><div className="narrative-page__media"><figure className="archive-figure narrative-page__lead"><ArchiveImage webp={assetUrl("archive/detenidos-drive.webp")} fallback={assetUrl("archive/detenidos-drive.jpg")} alt="Cinco hombres detenidos y escoltados por un pasillo tras el allanamiento de Watergate" width={526} height={526} sizes="(max-width: 800px) 90vw, 55vw" /><ArchiveCaption>Los cinco detenidos son conducidos por un pasillo después del allanamiento.</ArchiveCaption></figure><div className="narrative-page__secondary"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/reporte-policial-drive.webp")} fallback={assetUrl("archive/reporte-policial-drive.jpeg")} alt="Formulario del reporte policial del allanamiento de Watergate" width={663} height={831} sizes="(max-width: 800px) 42vw, 22vw" /><ArchiveCaption>El reporte policial registra el delito, el lugar y los nombres asociados al caso.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/allanamiento-water-drive.webp")} fallback={assetUrl("archive/allanamiento-water-drive.jpg")} alt="Puerta y cerradura documentadas durante el allanamiento de Watergate" width={890} height={696} sizes="(max-width: 800px) 42vw, 22vw" /><ArchiveCaption>Interior de la sede del Comité Nacional Demócrata tras el allanamiento del 17 de junio de 1972.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/decomiso-detail-drive.webp")} fallback={assetUrl("archive/decomiso-drive.jpeg")} alt="Equipos de vigilancia y herramientas reunidos como evidencia del allanamiento" width={543} height={565} sizes="(max-width: 800px) 42vw, 22vw" /><ArchiveCaption>Equipos, cámaras, micrófonos y herramientas reunidos como evidencia.</ArchiveCaption></figure></div></div></article><article className="narrative-page narrative-page--red"><div className="narrative-page__copy"><span className="eyebrow">02 · LOS COORDINADORES</span><h3>Hunt y Liddy: del espionaje a la operación clandestina</h3><p>E. Howard Hunt y G. Gordon Liddy planificaron y coordinaron el allanamiento desde el entorno del Comité para la Reelección del Presidente. Sus trayectorias muestran cómo una estructura de campaña incorporó técnicas de inteligencia, vigilancia y encubrimiento.</p><p>El juicio de 1973 desplazó el relato desde la escena policial hacia la cadena de mando: fondos clandestinos, órdenes operativas y lealtades que buscaban evitar que el rastro llegara a la Casa Blanca.</p></div><div className="narrative-page__media"><div className="narrative-page__portrait-pair"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/howard-hunt-drive.webp")} fallback={assetUrl("archive/howard-hunt-drive.jpg")} alt="E. Howard Hunt declarando ante un micrófono" width={379} height={248} sizes="(max-width: 800px) 42vw, 28vw" /><ArchiveCaption>Howard Hunt, coordinador y enlace de la operación clandestina.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/gordon-liddy-drive.webp")} fallback={assetUrl("archive/gordon-liddy-drive.jpeg")} alt="G. Gordon Liddy rodeado de periodistas" width={386} height={518} sizes="(max-width: 800px) 42vw, 28vw" /><ArchiveCaption>Gordon Liddy, figura central de la planificación operativa.</ArchiveCaption></figure></div><figure className="archive-figure narrative-page__wide"><ArchiveImage webp={assetUrl("archive/decomiso-drive.webp")} fallback={assetUrl("archive/decomiso-drive.jpg")} alt="Elementos incautados en la operación de Watergate" width={1600} height={1573} sizes="(max-width: 800px) 90vw, 55vw" /><ArchiveCaption>El decomiso vuelve visible la dimensión técnica de la operación: cámaras, dinero, guantes y herramientas.</ArchiveCaption></figure></div></article><article className="narrative-page"><div className="narrative-page__copy"><span className="eyebrow">03 · THE WASHINGTON POST</span><h3>La democracia muere en la oscuridad</h3><p>Bob Woodward y Carl Bernstein sostuvieron la investigación con fuentes, documentos y corroboraciones. W. Mark Felt —“Garganta Profunda”— confirmó información y aportó contexto desde el FBI, pero no reemplazó el trabajo de verificación de los periodistas.</p><p>Katharine Graham y Ben Bradlee asumieron la responsabilidad editorial de publicar frente a la presión de la Casa Blanca. Howard Simons, director de redacción, completó junto a ellos la estructura que sostuvo la investigación.</p><p className="narrative-page__team">Katharine Graham · editora y propietaria<br />Carl Bernstein · periodista<br />Bob Woodward · periodista<br />Howard Simons · director de redacción<br />Ben Bradlee · editor ejecutivo</p></div><div className="narrative-page__media"><figure className="archive-figure narrative-page__lead"><ArchiveImage webp={assetUrl("archive/graham-woodward-bernstein-drive.webp")} fallback={assetUrl("archive/graham-woodward-bernstein-drive.jpeg")} alt="Katharine Graham, Bob Woodward, Carl Bernstein y editores reunidos en la redacción" width={638} height={480} sizes="(max-width: 800px) 90vw, 55vw" /><ArchiveCaption>Graham, Woodward, Bernstein y editores: la investigación como trabajo colectivo.</ArchiveCaption></figure><div className="narrative-page__secondary"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/ben-bradlee-drive.webp")} fallback={assetUrl("archive/ben-bradlee-drive.webp")} alt="Katharine Graham y Ben Bradlee caminando durante la etapa posterior a Watergate" width={640} height={360} sizes="(max-width: 800px) 42vw, 22vw" /><ArchiveCaption>Ben Bradlee y Katharine Graham: dirección editorial y respaldo institucional.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/mark-felt-drive.webp")} fallback={assetUrl("archive/mark-felt-drive.jpeg")} alt="W. Mark Felt, fuente conocida como Garganta Profunda" width={1160} height={629} sizes="(max-width: 800px) 42vw, 22vw" /><ArchiveCaption>Mark Felt, la fuente que confirmó información desde el FBI.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/washington-post-nixon-resigns.webp")} fallback={assetUrl("archive/washington-post-nixon-resigns.jpg")} alt="Tapa de The Washington Post del 9 de agosto de 1974 con el titular Nixon Resigns" width={1264} height={684} sizes="(max-width: 800px) 42vw, 22vw" /><ArchiveCaption source={{ label: "Historical Society of the D.C. Circuit", url: "https://dcchs.org/the-resignation-of-a-president/" }}>Tapa de The Washington Post del 9 de agosto de 1974: «Nixon Resigns».</ArchiveCaption></figure></div></div></article></div>
+
           <section className="tapes-feature" aria-labelledby="tapes-title">
             <div className="tapes-feature__heading"><div><span className="eyebrow">04 · LAS CINTAS DE WATERGATE</span><h3 id="tapes-title">El archivo que derribó a un presidente</h3></div><p className="tapes-feature__dek">La evidencia material de Watergate: una máquina activada por voz, un vacío imposible de reconstruir y una conversación que dejó al encubrimiento sin salida.</p></div>
-            <div className="tapes-feature__grid">
-              <article className="tape-card"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/nixon-cintas-exact.webp")} fallback={assetUrl("archive/NIXON CINTAS.jpeg")} alt="Richard Nixon junto a carpetas y cintas de las grabaciones de la Casa Blanca" width={681} height={450} sizes="(max-width: 800px) 90vw, 30vw" /><ArchiveCaption>Richard Nixon y el archivo material de las cintas de la Casa Blanca.</ArchiveCaption></figure><div className="tape-card__copy"><span className="eyebrow">BLOQUE 1 · EL SISTEMA DE GRABACIÓN SECRETO</span><p>En febrero de 1971, Richard Nixon ordenó instalar en secreto un sistema de grabación activado por voz en el Despacho Oval, la Oficina Ejecutiva y Camp David, además de intervenir sus teléfonos. Su objetivo era registrar las conversaciones para sus futuras memorias, y solo un círculo mínimo sabía que existía. El secreto se rompió en julio de 1973, cuando el exasistente presidencial Alexander Butterfield reveló la existencia de las cintas ante el Comité del Senado que investigaba el caso Watergate. Desde ese momento, el archivo pensado para proteger el legado de Nixon se convirtió en la prueba clave contra él.</p><p className="tape-card__note">El sistema se activaba cuando el presidente estaba presente: micrófonos ocultos y grabadores de carrete registraban automáticamente las conversaciones, sin que Nixon tuviera que pulsar un botón.</p></div></article>
-              <article className="tape-card tape-card--gap"><div className="tape-card__figure-stack"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/nixon-cinta-drive.webp")} fallback={assetUrl("archive/nixon-cinta-drive.jpg")} alt="Viñeta de Herblock sobre Nixon y los 18 minutos y medio borrados" width={640} height={913} sizes="(max-width: 800px) 90vw, 30vw" /><ArchiveCaption source={{ label: "The Museum of Portable Sound", url: "https://museumofportablesound.com/watergate/" }}>Viñeta satírica de la época sobre el borrado de los 18 minutos y medio.</ArchiveCaption></figure><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/the-rosemary-stretch-ap.webp")} fallback={assetUrl("archive/the-rosemary-stretch_ap.jpg")} alt="Rose Mary Woods junto a la máquina de transcripción de la cinta 342" width={600} height={412} sizes="(max-width: 800px) 90vw, 30vw" /><ArchiveCaption>Rose Mary Woods y la explicación del borrado de la cinta 342.</ArchiveCaption></figure></div><div className="tape-card__copy"><span className="eyebrow">BLOQUE 2 · EL MISTERIO DE LOS 18 MINUTOS Y MEDIO</span><p>Cuando la Casa Blanca comenzó a entregar grabaciones, los investigadores detectaron un vacío sospechoso en la cinta del 20 de junio de 1972, apenas tres días después del allanamiento al Comité Nacional Demócrata. En medio de una reunión entre Nixon y su jefe de gabinete, H. R. Haldeman, 18 minutos y medio de diálogo habían sido reemplazados por un zumbido continuo. La secretaria personal del presidente, Rose Mary Woods, alegó haber apretado el botón de borrado por accidente mientras atendía el teléfono. Sin embargo, un peritaje técnico independiente demostró que esa explicación era imposible: el tramo había sido borrado de forma manual en al menos cinco maniobras distintas. Qué se dijo en esos minutos nunca llegó a saberse.</p><div className="tape-gap">TAPE 342 <strong>18½ MINUTOS</strong><span>UN VACÍO EN EL ARCHIVO</span></div></div></article>
-              <article className="tape-card tape-card--smoking"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/pistola-humeante-drive.webp")} fallback={assetUrl("archive/pistola-humeante-drive.jpg")} alt="Imagen de archivo asociada a la pistola humeante de Watergate" width={600} height={400} sizes="(max-width: 800px) 90vw, 30vw" /><ArchiveCaption source={{ label: "The Museum of Portable Sound", url: "https://museumofportablesound.com/watergate/" }}>La cinta del 23 de junio de 1972: la “pistola humeante” que probó la obstrucción a la justicia.</ArchiveCaption></figure><div className="tape-card__copy"><span className="eyebrow">BLOQUE 3 · ¿POR QUÉ SE LLAMÓ “LA PISTOLA HUMEANTE”?</span><p>En inglés, <em>smoking gun</em> es una expresión tomada de la literatura policial —popularizada por Arthur Conan Doyle en un relato de Sherlock Holmes— que designa una prueba irrefutable, tan concluyente como encontrar a alguien sosteniendo un arma que todavía humea. En Watergate, ese nombre se aplicó a la grabación del 23 de junio de 1972, entregada después de que la Corte Suprema ordenara por unanimidad difundir las cintas en <em>Estados Unidos v. Nixon</em>. En ese audio se escucha a Nixon y a Haldeman acordando pedirle a la CIA que frene la investigación del FBI con el pretexto de la seguridad nacional. La grabación probaba la obstrucción de la justicia y demostraba que el presidente había participado del encubrimiento desde el comienzo: al perder el respaldo de su propio partido, Nixon quedó sin salida y renunció el 9 de agosto de 1974.</p><p className="tape-card__note">La “pistola humeante” no fue una metáfora abstracta: fue una conversación fechada, preservada en una cinta y contrastada con el resto del expediente.</p></div></article>
+            <div className="tc-stack">
+              <article className="tc-block">
+                <header className="tc-head">
+                  <div>
+                    <span className="eyebrow">BLOQUE 1 · EL SISTEMA DE GRABACIÓN SECRETO</span>
+                    <h4>El sistema de grabación secreto</h4>
+                  </div>
+                </header>
+                <div className="tc-body">
+                  <div className="tc-copy">
+                    <p>En febrero de 1971, Richard Nixon ordenó instalar en secreto un sistema de grabación activado por voz en el Despacho Oval, la Oficina Ejecutiva y Camp David, además de intervenir sus teléfonos. Su objetivo era registrar las conversaciones para sus futuras memorias, y solo un círculo mínimo sabía que existía. El secreto se rompió en julio de 1973, cuando el exasistente presidencial Alexander Butterfield reveló la existencia de las cintas ante el Comité del Senado que investigaba el caso Watergate. Desde ese momento, el archivo pensado para proteger el legado de Nixon se convirtió en la prueba clave contra él.</p>
+                    <p className="tape-card__note">El sistema se activaba cuando el presidente estaba presente: micrófonos ocultos y grabadores de carrete registraban automáticamente las conversaciones, sin que Nixon tuviera que pulsar un botón.</p>
+                  </div>
+                  <div className="tc-media">
+                    <figure className="archive-figure">
+                      <ArchiveImage webp={assetUrl("archive/nixon-cintas-exact.webp")} fallback={assetUrl("archive/nixon-cintas-drive.jpeg")} alt="Richard Nixon junto a carpetas y cintas de las grabaciones de la Casa Blanca" width={681} height={450} sizes="(max-width: 800px) 90vw, 38vw" />
+                      <ArchiveCaption>Richard Nixon y el archivo material de las cintas de la Casa Blanca.</ArchiveCaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
+
+              <article className="tc-block">
+                <header className="tc-head">
+                  <div>
+                    <span className="eyebrow">BLOQUE 2 · EL MISTERIO DE LOS 18 MINUTOS Y MEDIO</span>
+                    <h4>El misterio de los 18 minutos y medio</h4>
+                  </div>
+                  <div className="tc-gap-badge">
+                    <span className="tc-gap-badge__code">TAPE 342</span>
+                    <strong>18½ MINUTOS</strong>
+                    <span className="tc-gap-badge__sub">UN VACÍO EN EL ARCHIVO</span>
+                  </div>
+                </header>
+                <div className="tc-body">
+                  <div className="tc-copy">
+                    <p>Cuando la Casa Blanca comenzó a entregar grabaciones, los investigadores detectaron un vacío sospechoso en la cinta del 20 de junio de 1972, apenas tres días después del allanamiento al Comité Nacional Demócrata. En medio de una reunión entre Nixon y su jefe de gabinete, H. R. Haldeman, 18 minutos y medio de diálogo habían sido reemplazados por un zumbido continuo. La secretaria personal del presidente, Rose Mary Woods, alegó haber apretado el botón de borrado por accidente mientras atendía el teléfono. Sin embargo, un peritaje técnico independiente demostró que esa explicación era imposible: el tramo había sido borrado de forma manual en al menos cinco maniobras distintas. Qué se dijo en esos minutos nunca llegó a saberse.</p>
+                  </div>
+                  <div className="tc-media">
+                    <figure className="archive-figure tc-media__cartoon">
+                      <ArchiveImage webp={assetUrl("archive/nixon-cinta-drive.webp")} fallback={assetUrl("archive/nixon-cinta-drive.jpg")} alt="Viñeta de Herblock sobre Richard Nixon atrapado por las cintas de la Casa Blanca" width={640} height={913} sizes="(max-width: 800px) 90vw, 38vw" />
+                      <ArchiveCaption source={{ label: "The Museum of Portable Sound", url: "https://museumofportablesound.com/watergate/" }}>Viñeta satírica de Herblock (1974) sobre Richard Nixon atrapado por las cintas de la Casa Blanca.</ArchiveCaption>
+                    </figure>
+                    <figure className="archive-figure">
+                      <ArchiveImage webp={assetUrl("archive/the-rosemary-stretch-ap.webp")} fallback={assetUrl("archive/the-rosemary-stretch_ap.jpg")} alt="Rose Mary Woods junto a la máquina de transcripción de la cinta 342" width={600} height={412} sizes="(max-width: 800px) 90vw, 38vw" />
+                      <ArchiveCaption>Rose Mary Woods y la explicación del borrado de la cinta 342.</ArchiveCaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
+
+              <article className="tc-block">
+                <header className="tc-head">
+                  <div>
+                    <span className="eyebrow">BLOQUE 3 · ¿POR QUÉ SE LLAMÓ “LA PISTOLA HUMEANTE”?</span>
+                    <h4>¿Por qué se llamó “la pistola humeante”?</h4>
+                  </div>
+                </header>
+                <div className="tc-body">
+                  <div className="tc-copy">
+                    <p>En inglés, <em>smoking gun</em> es una expresión tomada de la literatura policial —popularizada por Arthur Conan Doyle en un relato de Sherlock Holmes— que designa una prueba irrefutable, tan concluyente como encontrar a alguien sosteniendo un arma que todavía humea. En Watergate, ese nombre se aplicó a la grabación del 23 de junio de 1972, entregada después de que la Corte Suprema ordenara por unanimidad difundir las cintas en <em>Estados Unidos v. Nixon</em>. En ese audio se escucha a Nixon y a Haldeman acordando pedirle a la CIA que frene la investigación del FBI con el pretexto de la seguridad nacional. La grabación probaba la obstrucción de la justicia y demostraba que el presidente había participado del encubrimiento desde el comienzo: al perder el respaldo de su propio partido, Nixon quedó sin salida y renunció el 9 de agosto de 1974.</p>
+                    <p className="tape-card__note">La “pistola humeante” no fue una metáfora abstracta: fue una conversación fechada, preservada en una cinta y contrastada con el resto del expediente.</p>
+                  </div>
+                  <div className="tc-media">
+                    <figure className="archive-figure">
+                      <ArchiveImage webp={assetUrl("archive/pistola-humeante-drive.webp")} fallback={assetUrl("archive/pistola-humeante-drive.jpg")} alt="Imagen simbólica de una pistola humeante asociada al concepto smoking gun en Watergate" width={600} height={400} sizes="(max-width: 800px) 90vw, 38vw" />
+                      <figcaption>
+                        <span className="caption-label">ILUSTRACIÓN · IMAGEN SIMBÓLICA</span>
+                        <span>Imagen simbólica de la expresión «pistola humeante» (smoking gun), aplicada a la cinta del 23 de junio de 1972.</span>
+                        <a href="https://museumofportablesound.com/watergate/" target="_blank" rel="noreferrer">Fuente <ArrowUpRight size={12} /></a>
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
             </div>
           </section>
+
           <div className="documentary-embed" aria-label="Noticiero histórico de Watergate"><iframe title="Noticiero histórico de Watergate" src="https://player.vimeo.com/video/220656649?h=98aa72197e" width="640" height="360" frameBorder="0" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowFullScreen /></div>
           <div className="video-feature"><div className="video-feature__header"><div><span className="eyebrow">MATERIAL ORIGINAL · CLIP APORTADO</span><h3>Discurso de Barbara Jordan, representante de Texas, durante las audiencias del proceso de impeachment contra Richard Nixon</h3></div><span className="reserved-tag">19,7 S · 640 × 360</span></div><video className="documentary-video" controls preload="metadata" playsInline poster={assetUrl("archive/barbara-jordan.webp")}><source src={assetUrl("archive/barbara-jordan-clip.mp4")} type="video/mp4" />Tu navegador no puede reproducir este video.</video><p className="media-note">Registro audiovisual de las audiencias del proceso de impeachment contra Richard Nixon.</p></div>
           <div className="barbara-history"><span className="eyebrow">BARBARA JORDAN · PAPEL INSTITUCIONAL</span><p>Barbara Jordan integró el Comité Judicial de la Cámara de Representantes durante el proceso de impeachment contra Richard Nixon. En el debate de los artículos de impeachment defendió que la Constitución debía aplicarse también al presidente y que el Congreso debía actuar sobre hechos, pruebas y límites institucionales. Su intervención convirtió el procedimiento en una defensa pública del Estado de derecho: no fue solo una voz del debate político, sino una representante que explicó por qué la obstrucción a la justicia y el abuso del poder presidencial exigían responsabilidad constitucional.</p></div>
-          <div className="power-gallery"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/todoslosinvolugrados.webp")} fallback={assetUrl("archive/todoslosinvolugrados.jpeg")} alt="Cómic de época con los involucrados de Watergate" width={424} height={471} sizes="(max-width: 800px) 90vw, 40vw" /><ArchiveCaption>Cómic de la época · involucrados: Nixon · Haldeman · Ehrlichman · Mitchell · Hunt · Liddy · Kissinger · Rose Mary Woods.</ArchiveCaption></figure><figure className="archive-figure archive-figure--quartet"><div className="quartet-grid"><figure><ArchiveImage webp={assetUrl("archive/nixon-sudado-drive.webp")} fallback={assetUrl("archive/nixon-sudado-drive.jpg")} alt="Richard Nixon sudando durante la entrevista" width={262} height={174} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">ARCHIVO REAL</span><span>Nixon sudando: el cuerpo como evidencia televisiva.</span></figcaption></figure><figure><ArchiveImage webp={assetUrl("archive/nixon-cintas-exact.webp")} fallback={assetUrl("archive/NIXON CINTAS.jpeg")} alt="Richard Nixon junto a las cintas de las grabaciones de la Casa Blanca" width={681} height={450} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">ARCHIVO REAL</span><span>Nixon y las cintas: el archivo material de la presidencia.</span></figcaption></figure><figure><ArchiveImage webp={assetUrl("archive/helicopter-drive.webp")} fallback={assetUrl("archive/helicopter-drive.png")} alt="Richard Nixon junto al helicóptero tras su renuncia" width={1200} height={1003} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">ARCHIVO REAL</span><span>La salida en helicóptero: el poder abandona la Casa Blanca.</span></figcaption></figure><figure className="quartet-grid__resignation"><ArchiveImage webp={assetUrl("archive/renuncia-drive.webp")} fallback={assetUrl("archive/renuncia-drive.jpg")} alt="Richard Nixon durante el anuncio de su renuncia presidencial" width={1200} height={991} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">DESENLACE INSTITUCIONAL</span><strong>9 DE AGOSTO DE 1974. LA RENUNCIA DE RICHARD NIXON.</strong></figcaption></figure></div></figure></div>
+          <div className="power-gallery"><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/todoslosinvolugrados.webp")} fallback={assetUrl("archive/todoslosinvolugrados.jpeg")} alt="Cómic de época con los involucrados de Watergate" width={424} height={471} sizes="(max-width: 800px) 90vw, 40vw" /><ArchiveCaption>Cómic de la época · involucrados: Nixon · Haldeman · Ehrlichman · Mitchell · Hunt · Liddy · Kissinger · Rose Mary Woods.</ArchiveCaption></figure><figure className="archive-figure archive-figure--quartet"><div className="quartet-grid"><figure><ArchiveImage webp={assetUrl("archive/nixon-sudado-drive.webp")} fallback={assetUrl("archive/nixon-sudado-drive.jpg")} alt="Richard Nixon sudando durante la entrevista" width={262} height={174} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">ARCHIVO REAL</span><span>Nixon sudando: el cuerpo como evidencia televisiva.</span></figcaption></figure><figure><ArchiveImage webp={assetUrl("archive/nixon-cintas-exact.webp")} fallback={assetUrl("archive/nixon-cintas-drive.jpeg")} alt="Richard Nixon junto a las cintas de las grabaciones de la Casa Blanca" width={681} height={450} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">ARCHIVO REAL</span><span>Nixon y las cintas: el archivo material de la presidencia.</span></figcaption></figure><figure><ArchiveImage webp={assetUrl("archive/helicopter-drive.webp")} fallback={assetUrl("archive/helicopter-drive.png")} alt="Richard Nixon junto al helicóptero tras su renuncia" width={1200} height={1003} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">ARCHIVO REAL</span><span>La salida en helicóptero: el poder abandona la Casa Blanca.</span></figcaption></figure><figure className="quartet-grid__resignation"><ArchiveImage webp={assetUrl("archive/renuncia-drive.webp")} fallback={assetUrl("archive/renuncia-drive.jpg")} alt="Richard Nixon durante el anuncio de su renuncia presidencial" width={1200} height={991} sizes="(max-width: 800px) 44vw, 22vw" /><figcaption><span className="caption-label">DESENLACE INSTITUCIONAL</span><strong>9 DE AGOSTO DE 1974. LA RENUNCIA DE RICHARD NIXON.</strong></figcaption></figure></div></figure></div>
           <div className="power-section"><div><h3>Quién quedó adentro<br />cuando la luz se encendió.</h3><div className="power-tabs">{["condenados", "ilesos", "ruptura"].map((item) => <button className={power === item ? "active" : ""} onClick={() => setPower(item)} key={item}>{item}</button>)}</div></div><div className="power-detail"><p className="power-description">{power === "condenados" ? "Condenados a prisión por la trama y el encubrimiento." : power === "ilesos" ? "Los protegidos: el archivo también registra quién quedó fuera de las condenas." : "La ruptura republicana hizo posible el final de la presidencia."}</p><PowerEvidence power={power} /></div></div>
           <div className="condemned-context"><span className="eyebrow">BALANCE JUDICIAL Y CORPORATIVO</span><h3>Más allá del allanamiento: 48 condenados y 20 corporaciones</h3><p>Aparte de los cinco hombres arrestados dentro del edificio Watergate, otras 43 personas fueron condenadas por la Justicia federal (48 en total), junto con 20 corporaciones culpables de aportes ilegales de campaña. Las condenas abarcaron cuatro ámbitos: la cúpula de la Casa Blanca por encubrimiento, obstrucción a la justicia y perjurio; los operativos clandestinos de «Los Plomeros» por espionaje y allanamientos ilegales; los directivos del Comité de Reelección (CREEP) por financiamiento ilícito; y operadores de sabotaje político («trucos sucios»). Aunque las sentencias iniciales eran altas, el tiempo efectivo de prisión para los principales funcionarios promedió entre 1 año y 1 año y medio (19 meses para John Mitchell, 18 para Haldeman y Ehrlichman, 7 para Colson y 4 para Dean), mientras que los coordinadores del robo cumplieron las penas más largas: 4 años y medio G. Gordon Liddy y 33 meses E. Howard Hunt.</p></div><div className="corporate-strip" aria-label="Empresas mencionadas en el expediente de financiamiento ilegal"><figure><ArchiveImage webp={assetUrl("archive/corporacion-gulf.webp")} fallback={assetUrl("archive/corporacion-gulf.png")} alt="Logotipo histórico de Gulf Oil" width={331} height={302} sizes="(max-width: 800px) 42vw, 18vw" /><figcaption>Gulf Oil · petrolera</figcaption></figure><figure><ArchiveImage webp={assetUrl("archive/corporacion-3m.webp")} fallback={assetUrl("archive/corporacion-3m.png")} alt="Logotipo histórico de 3M" width={436} height={229} sizes="(max-width: 800px) 42vw, 18vw" /><figcaption>3M · industria</figcaption></figure><figure><ArchiveImage webp={assetUrl("archive/corporacion-goodyear.webp")} fallback={assetUrl("archive/corporacion-goodyear.png")} alt="Logotipo histórico de Goodyear" width={421} height={237} sizes="(max-width: 800px) 42vw, 18vw" /><figcaption>Goodyear · industria</figcaption></figure><figure><ArchiveImage webp={assetUrl("archive/corporacion-66-philips.webp")} fallback={assetUrl("archive/corporacion-66-philips.jpeg")} alt="Publicidad histórica de Philips 66" width={498} height={616} sizes="(max-width: 800px) 42vw, 18vw" /><figcaption>Phillips 66 · petróleo y transporte</figcaption></figure></div>
           <div className="fiction-compare"><div className="compare-heading"><div><span className="eyebrow">ARCHIVO REAL VS. FICCIÓN</span><h3>Frost / Nixon: dos maneras de contar la misma noche</h3></div><div className="segmented"><button className={!fiction ? "active" : ""} onClick={() => setFiction(false)}>ARCHIVO</button><button className={fiction ? "active" : ""} onClick={() => setFiction(true)}>PELÍCULA</button></div></div><div className="compare-panels"><div className={!fiction ? "compare-panel selected" : "compare-panel"}><FileText size={21} /><span className="compare-panel__tag">ARCHIVO REAL</span><p className="compare-quote">“Cuando lo hace el presidente, significa que no es ilegal”.</p><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/frost-nixon-real-interview.webp")} fallback={assetUrl("archive/frost-nixon-real-interview.jpg")} alt="Entrevista real entre David Frost y Richard Nixon" width={571} height={226} sizes="(max-width: 800px) 90vw, 42vw" /><ArchiveCaption>La entrevista real: Frost frente a Nixon.</ArchiveCaption></figure><strong>La verificación</strong><p>El archivo real reconstruye la entrevista, la evidencia y la pregunta que fijó el límite presidencial.</p></div><div className={fiction ? "compare-panel selected" : "compare-panel"}><Film size={21} /><span className="compare-panel__tag">PELÍCULA</span><strong>{fiction ? "La llamada dramática" : "La escena editada"}</strong><figure className="archive-figure"><ArchiveImage webp={assetUrl("archive/frost-nixon-film-still.webp")} fallback={assetUrl("archive/frost-nixon-film-still.jpg")} alt="Fotograma de la película Frost/Nixon con la entrevista dramatizada" width={2048} height={1364} sizes="(max-width: 800px) 90vw, 42vw" /><figcaption><span className="caption-label">FICCIÓN · PELÍCULA 2008</span><span>Fotograma de la película Frost/Nixon.</span></figcaption></figure><p>{fiction ? "La película condensa el golpe narrativo en una llamada dramática y convierte el duelo televisivo en arco cinematográfico." : "FICCIÓN: la puesta en escena interpreta el registro histórico; no lo reemplaza."}</p></div></div></div>
